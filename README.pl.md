@@ -44,14 +44,12 @@ Kalendarz: **integracji** / **istniejący** (sync ~180 dni) / **wyłączony**.
 
 Odświeżanie: co 24 h. Po zmianie adresu lub kalendarza: **Wczytaj ponownie** (w polskim UI nie ma przycisku „Przeładuj”).
 
-## Wdrożenie z monorepo `t630`
+## Wdrożenie / release
 
-W katalogu repozytorium:
+HACS z GitHub albo ręcznie `custom_components/wyrzucamto_gdynia`. Wersja:
 
 ```bash
-make deploy        # → opt/homeassistant/config/custom_components/wyrzucamto_gdynia/
-make deploy-t630   # rsync na t630
-make release       # bump manifest + commit + tag git (RELEASE=patch|minor|major)
+make release       # bump manifest + commit + tag (RELEASE=patch|minor|major)
 make publish       # git push main + tag
 ```
 
