@@ -15,10 +15,10 @@ from .const import (
     CONF_DISTRICT,
     CONF_ROW_INDEX,
     CONF_STREET,
-    CSV_URL,
     DOMAIN,
     UPDATE_INTERVAL,
 )
+from .csv_cache import async_get_csv_index
 from .schedule_csv import CsvScheduleIndex, street_display
 
 _LOGGER = logging.getLogger(__name__)
@@ -48,15 +48,18 @@ class WyrzucamtoGdyniaCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return self._csv_index
 
     async def _async_update_data(self) -> dict[str, Any]:
+        # Scheduled refresh must bypass TTL; first load reuses cache from config flow.
+        force = (
+            self.data is not None
+            and self.last_update_success
+            and self.update_interval is not None
+        )
         try:
-            async with self._session.get(CSV_URL, timeout=120) as resp:
-                if resp.status >= 400:
-                    raise UpdateFailed(f"HTTP {resp.status}")
-                text = await resp.text()
-        except Exception as err:  # pylint: disable=broad-except
-            raise UpdateFailed(f"Nie można pobrać harmonogramu: {err}") from err
-
-        index = await self.hass.async_add_executor_job(CsvScheduleIndex.from_text, text)
+            index = await async_get_csv_index(
+                self.hass, self._session, force=force
+            )
+        except UpdateFailed:
+            raise
         self._csv_index = index
 
         data = self._entry.data
