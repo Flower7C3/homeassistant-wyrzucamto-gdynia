@@ -1,61 +1,66 @@
-# Wyrzucamto Gdynia (Home Assistant)
+# Wyrzucamto Gdynia
 
-Integracja pobiera harmonogram selektywnej zbiórki z publicznego eksportu [UM Gdynia](https://waste.um.gdynia.pl/api/v1/schedule/export-csv) — te same dane, które wykorzystuje [wyrzucamto.pl/harmonogramy](https://wyrzucamto.pl/harmonogramy/).
+Home Assistant custom integration for selective waste pickup in **Gdynia** — data from the public [city CSV export](https://waste.um.gdynia.pl/api/v1/schedule/export-csv), same source as [wyrzucamto.pl/harmonogramy](https://wyrzucamto.pl/harmonogramy/).
 
-**English:** [README.en.md](README.en.md) · **Blueprinty:** [docs/BLUEPRINTS.md](docs/BLUEPRINTS.md)
+Last tested on Home Assistant **2026.11.x**. Minimum **2024.1.0** (see `manifest.json`).
 
-## Encje
+[Polski](README.pl.md) · **Blueprints:** [docs/BLUEPRINTS.md](docs/BLUEPRINTS.md)
 
-| Encja | Opis |
-|-------|------|
-| **6× sensor** | Dni do najbliższego wywozu (BIO kuchnia, resztki, papier, metale/tworzywa, szkło, BIO zielone) |
-| **Kalendarz** (wybór) | Integracji / istniejący encja / wyłączony |
+## Entities
 
-Wielkogabarytowe i popiół nie mają stałego harmonogramu w eksporcie („po zgłoszeniu”) — nie są tworzone jako encje.
+| Entity | Description |
+|--------|-------------|
+| **6× sensor** | Days until next pickup (kitchen bio, residual, paper, metal/plastic, glass, green bio) |
+| **Calendar** (optional) | Integration calendar / existing entity / off |
 
-## Instalacja
+Bulky waste and ash are “on request” in the export — no dedicated entities.
 
-### HACS
+## Install
 
-1. Niestandardowe repozytorium (Integration): `https://github.com/Flower7C3/wyrzucamto_gdynia`
-2. Zainstaluj **Wyrzucamto Gdynia**, restart HA.
+### HACS (recommended)
 
-### Ręcznie
+1. [Install HACS](https://hacs.xyz/docs/setup/download) if needed.
+2. Add this repository as a [custom repository](https://hacs.xyz/docs/faq/custom_repositories/) (category: **Integration**).
+3. Install **Wyrzucamto Gdynia** from HACS → Integrations.
+4. Restart Home Assistant.
 
-Skopiuj `custom_components/wyrzucamto_gdynia` do `config/custom_components/`.
+[![Open your Home Assistant instance and open a repository inside the HACS integration.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Flower7C3&repository=homeassistant-wyrzucamto-gdynia&category=integration)
 
-## Konfiguracja
+### Manual
 
-**Ustawienia → Integracje → Wyrzucamto Gdynia**
+Copy `custom_components/wyrzucamto_gdynia` into your Home Assistant `config/custom_components/` directory, then restart.
 
-1. Opcjonalnie wybierz dzielnicę.
-2. Wpisz początek nazwy ulicy (jak wyszukiwarka na wyrzucamto.pl).
-3. Wybierz numer, typ zabudowy (J / W) i tryb kalendarza.
+## Setup
 
-**Rekonfiguracja** — ulica, numer, typ zabudowy i kalendarz. **Opcje** — tylko tryb kalendarza.
+**Settings → Devices & services → Add integration** → *Wyrzucamto Gdynia*.
 
-Kalendarz: **integracji** / **istniejący** (sync ~180 dni) / **wyłączony**.
+1. Optionally pick a district.
+2. Type the start of the street name (like the wyrzucamto.pl search).
+3. Pick house number, building type (J / W), and calendar mode.
 
-Odświeżanie danych: co 24 h (cache eksportu UM Gdynia).
+**Reconfigure** — street, number, building type, calendar. **Options** — calendar mode only.
 
-Po zmianie adresu lub kalendarza: **Ustawienia → Urządzenia i usługi → integracja → Wczytaj ponownie** (w polskim UI nie ma przycisku „Przeładuj”).
+Calendar: **built-in** / **existing** (sync ~180 days ahead) / **off**.
 
-## Wdrożenie z monorepo `t630`
+Data refresh: every 24 h (aligned with the city export cache). After changes, reload the integration (Polish UI: **Wczytaj ponownie**).
+
+## Development (monorepo `t630`)
+
+From this directory:
 
 ```bash
-rsync -a --delete --exclude __pycache__ \
-  github/wyrzucamto_gdynia/custom_components/wyrzucamto_gdynia/ \
-  opt/homeassistant/config/custom_components/wyrzucamto_gdynia/
+make deploy        # → opt/homeassistant/config/custom_components/...
+make deploy-t630   # rsync to t630
 ```
 
-## Blueprinty powiadomień
+## Notification blueprints
 
-Szablony w `blueprints/automation/` (dziś / jutro / próg dni / podsumowanie wieczorne). Opis: [docs/BLUEPRINTS.md](docs/BLUEPRINTS.md).
+`custom_components/wyrzucamto_gdynia/blueprints/automation/` — today, tomorrow, day threshold, evening summary.
 
-## Ikona
+## Branding
 
-Grafiki w `custom_components/wyrzucamto_gdynia/brand/` (oraz `icon.png` w katalogu integracji) pochodzą z oficjalnych zasobów [wyrzucamto.pl](https://wyrzucamto.pl/) (znak GCK + logotyp na tle `#15203c` jak na portalu).
+Assets in `custom_components/wyrzucamto_gdynia/brand/` (and `icon.png`) from [wyrzucamto.pl](https://wyrzucamto.pl/) (GCK mark + wordmark on `#15203c`).
 
-## Licencja
+## License
 
-MIT — `LICENSE`
+MIT — see `LICENSE`.

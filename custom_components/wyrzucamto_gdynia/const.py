@@ -7,8 +7,8 @@ from datetime import timedelta
 DOMAIN = "wyrzucamto_gdynia"
 
 CSV_URL = "https://waste.um.gdynia.pl/api/v1/schedule/export-csv"
-DOCS_URL = "https://github.com/Flower7C3/wyrzucamto_gdynia"
-ISSUES_URL = "https://github.com/Flower7C3/wyrzucamto_gdynia/issues"
+DOCS_URL = "https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia"
+ISSUES_URL = "https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia/issues"
 PORTAL_URL = "https://wyrzucamto.pl/harmonogramy/"
 
 UPDATE_INTERVAL = timedelta(hours=24)

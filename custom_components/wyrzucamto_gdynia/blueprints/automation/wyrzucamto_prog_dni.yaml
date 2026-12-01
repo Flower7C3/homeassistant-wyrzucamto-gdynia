@@ -4,7 +4,7 @@ blueprint:
     Powiadomienie gdy liczba dni do wywozu frakcji spada do podanego progu (np. 2).
     Importuj osobno dla każdej frakcji lub ustaw różne progi.
   domain: automation
-  source_url: https://github.com/Flower7C3/wyrzucamto_gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_prog_dni.yaml
+  source_url: https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_prog_dni.yaml
   author: Flower7C3
   homeassistant:
     min_version: 2024.1.0
