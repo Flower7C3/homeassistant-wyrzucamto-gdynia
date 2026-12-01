@@ -51,6 +51,8 @@ From this directory:
 ```bash
 make deploy        # → opt/homeassistant/config/custom_components/...
 make deploy-t630   # rsync to t630
+make release       # bump manifest + commit + tag (RELEASE=patch|minor|major)
+make publish       # push main + version tag
 ```
 
 ## Notification blueprints
