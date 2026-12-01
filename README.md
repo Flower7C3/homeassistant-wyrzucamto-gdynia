@@ -44,14 +44,6 @@ Calendar: **built-in** / **existing** (sync ~180 days ahead) / **off**.
 
 Data refresh: every 24 h (aligned with the city export cache). After changes, reload the integration (Polish UI: **Wczytaj ponownie**).
 
-## Development (monorepo `t630`)
-
-Copy to local HA config or use HACS from GitHub.
-
-**Release (HACS):** GitHub → **Actions** → **Release** → Run workflow → choose `patch` / `minor` / `major` (bumps `manifest.json`, tag, GitHub Release).
-
-Locally: `make release` then `make publish` (same steps).
-
 ## Notification blueprints
 
 `custom_components/wyrzucamto_gdynia/blueprints/automation/` — today, tomorrow, day threshold, evening summary.

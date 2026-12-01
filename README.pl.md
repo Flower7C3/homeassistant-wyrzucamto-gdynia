@@ -44,14 +44,6 @@ Kalendarz: **integracji** / **istniejący** (sync ~180 dni) / **wyłączony**.
 
 Odświeżanie: co 24 h. Po zmianie adresu lub kalendarza: **Wczytaj ponownie** (w polskim UI nie ma przycisku „Przeładuj”).
 
-## Wdrożenie / release
-
-HACS z GitHub albo ręcznie `custom_components/wyrzucamto_gdynia`.
-
-**Wydanie (HACS):** GitHub → **Actions** → **Release** → uruchom workflow (`patch` / `minor` / `major`) — bump `manifest.json`, tag i GitHub Release.
-
-Lokalnie: `make release`, potem `make publish`.
-
 ## Blueprinty
 
 Szablony w `custom_components/wyrzucamto_gdynia/blueprints/automation/` (dziś / jutro / próg dni / podsumowanie wieczorne).
