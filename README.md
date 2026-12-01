@@ -46,12 +46,11 @@ Data refresh: every 24 h (aligned with the city export cache). After changes, re
 
 ## Development (monorepo `t630`)
 
-Copy to local HA config or use HACS from GitHub. Release:
+Copy to local HA config or use HACS from GitHub.
 
-```bash
-make release       # bump manifest + commit + tag (RELEASE=patch|minor|major)
-make publish       # push main + version tag
-```
+**Release (HACS):** GitHub → **Actions** → **Release** → Run workflow → choose `patch` / `minor` / `major` (bumps `manifest.json`, tag, GitHub Release).
+
+Locally: `make release` then `make publish` (same steps).
 
 ## Notification blueprints
 
