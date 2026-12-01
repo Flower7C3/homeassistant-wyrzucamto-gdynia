@@ -48,14 +48,26 @@ Data refresh: every 24 h. After changes, reload the integration (Polish UI: **Wc
 
 Import from **Settings → Automations → Create automation → Import blueprint** (search “Wyrzucamto”). Blueprints ship with the integration.
 
+**Full guide, YAML links, and install steps:** [docs/BLUEPRINTS.en.md](docs/BLUEPRINTS.en.md)
+
 | Blueprint | When |
 |-----------|------|
 | Today pickup | Fraction sensor = **0** days |
 | Tomorrow | **1** day |
 | Day threshold | Pickup within **N** days |
-| Evening summary | **20:00** — all fractions due tomorrow (device) |
+| Evening summary | Default **20:00** — all fractions due tomorrow (device) |
+| Morning summary | Default **07:00** — all fractions due today (device) |
 
 Use `notify.mobile_app_*` in the blueprint’s notification action for phone alerts.
+
+## Data sources
+
+| Source | Role |
+|--------|------|
+| [UM Gdynia schedule export (CSV)](https://waste.um.gdynia.pl/api/v1/schedule/export-csv) | Official pickup data used by this integration |
+| [wyrzucamto.pl — harmonogramy](https://wyrzucamto.pl/harmonogramy/) | Public portal with the same export format (search UX reference) |
+
+This project is **not affiliated** with UM Gdynia or the operators of wyrzucamto.pl. Issues and updates: [GitHub](https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia).
 
 ## License
 

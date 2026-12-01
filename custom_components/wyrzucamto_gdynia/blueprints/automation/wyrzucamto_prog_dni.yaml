@@ -3,6 +3,7 @@ blueprint:
   description: >
     Powiadomienie gdy liczba dni do wywozu frakcji spada do podanego progu (np. 2).
     Importuj osobno dla każdej frakcji lub ustaw różne progi.
+    Dane harmonogramu: eksport UM Gdynia (wyrzucamto.pl/harmonogramy).
   domain: automation
   source_url: https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_prog_dni.yaml
   author: Flower7C3
@@ -47,14 +48,18 @@ trigger:
 condition:
   - condition: template
     value_template: >-
-      {% set d = states(frakcja_sensor) %}
-      {{ d not in ['unknown','unavailable','none',''] and (d | float(99)) <= (prog_dni | float) }}
+      {% set prog = prog_dni | float(99) %}
+      {% set d = trigger.to_state.state %}
+      {{ d not in ['unknown','unavailable','none',''] and (d | float(99)) <= prog }}
 
 action:
   - variables:
-      dni: "{{ states(frakcja_sensor) }}"
+      frakcja_sensor: !input frakcja_sensor
+      prog_dni: !input prog_dni
+      dni: "{{ trigger.to_state.state }}"
       frakcja: "{{ state_attr(frakcja_sensor, 'fraction') | default('Odpady', true) }}"
       next_date: "{{ state_attr(frakcja_sensor, 'next_date') | default('', true) }}"
+      notify_steps: !input notify_action
   - service: persistent_notification.create
     data:
       title: "Wyrzucamto — zbliża się wywóz"
@@ -65,5 +70,5 @@ action:
   - choose:
       - conditions:
           - condition: template
-            value_template: "{{ notify_action | length > 0 }}"
+            value_template: "{{ notify_steps | length > 0 }}"
         sequence: !input notify_action

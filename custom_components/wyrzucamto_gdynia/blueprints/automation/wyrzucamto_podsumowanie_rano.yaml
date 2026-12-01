@@ -1,0 +1,69 @@
+blueprint:
+  name: Wyrzucamto — podsumowanie wywozów na dziś (harmonogram)
+  description: >
+    O ustalonej godzinie sprawdza wszystkie sensory Wyrzucamto na tym samym
+    urządzeniu i wysyła jedno powiadomienie z frakcjami, które mają wywóz dziś (0 dni).
+    Harmonogram: eksport UM Gdynia (jak wyrzucamto.pl/harmonogramy).
+  domain: automation
+  source_url: https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_podsumowanie_rano.yaml
+  author: Flower7C3
+  homeassistant:
+    min_version: 2024.1.0
+  input:
+    device:
+      name: Urządzenie Wyrzucamto
+      selector:
+        device:
+          filter:
+            - integration: wyrzucamto_gdynia
+    czas:
+      name: Godzina podsumowania
+      default: "07:00:00"
+      selector:
+        time: {}
+    notify_action:
+      name: Powiadomienie mobilne (opcjonalnie)
+      default: []
+      selector:
+        action: {}
+    notification_id:
+      name: ID powiadomienia
+      default: wyrzucamto_dzis_lista
+      selector:
+        text:
+
+mode: single
+max_exceeded: silent
+
+trigger:
+  - platform: time
+    at: !input czas
+
+action:
+  - variables:
+      wyrz_device: !input device
+      notify_steps: !input notify_action
+  - variables:
+      dzis: >-
+        {% set ns = namespace(items=[]) %}
+        {% for e in device_entities(wyrz_device) if e.startswith('sensor.') %}
+          {% if states(e) | float(999) == 0 %}
+            {% set ns.items = ns.items + [state_attr(e, 'fraction') | default(e)] %}
+          {% endif %}
+        {% endfor %}
+        {{ ns.items }}
+  - condition: template
+    value_template: "{{ dzis | length > 0 }}"
+  - service: persistent_notification.create
+    data:
+      title: "Wyrzucamto — dziś wywozy"
+      message: >-
+        {% for f in dzis %}- {{ f }}
+        {% endfor %}
+        Szczegóły: https://wyrzucamto.pl/harmonogramy/
+      notification_id: !input notification_id
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ notify_steps | length > 0 }}"
+        sequence: !input notify_action

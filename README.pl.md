@@ -48,14 +48,26 @@ Odświeżanie: co 24 h. Po zmianie adresu lub kalendarza: **Wczytaj ponownie** (
 
 **Ustawienia → Automatyzacje → Utwórz → Importuj blueprint** (szukaj „Wyrzucamto”). Szablony są w pakiecie integracji.
 
+**Szczegóły, linki do plików YAML i instalacja:** [docs/BLUEPRINTS.md](docs/BLUEPRINTS.md)
+
 | Blueprint | Kiedy |
 |-----------|--------|
 | Dziś wywoz | Sensor frakcji = **0** dni |
 | Jutro wywoz | **1** dzień |
 | Próg dni | Wywóz za ≤ **N** dni |
-| Podsumowanie wieczor | **20:00** — wywozy jutro (urządzenie) |
+| Podsumowanie wieczor | Domyślnie **20:00** — wywozy jutro (urządzenie) |
+| Podsumowanie rano | Domyślnie **07:00** — wywozy dziś (urządzenie) |
 
 W blueprintcie wybierz akcję `notify.mobile_app_*`, aby wysłać powiadomienie na telefon.
+
+## Źródła danych
+
+| Źródło | Rola |
+|--------|------|
+| [Eksport harmonogramu UM Gdynia (CSV)](https://waste.um.gdynia.pl/api/v1/schedule/export-csv) | Oficjalne dane wywozów używane przez integrację |
+| [wyrzucamto.pl — harmonogramy](https://wyrzucamto.pl/harmonogramy/) | Portal z tym samym formatem eksportu (wzorzec wyszukiwania) |
+
+Integracja **nie jest powiązana** z UM Gdynia ani operatorami wyrzucamto.pl. Zgłoszenia i aktualizacje: [GitHub](https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia).
 
 ## Licencja
 
