@@ -4,7 +4,7 @@ Niestandardowa integracja Home Assistant — harmonogram selektywnej zbiórki w 
 
 Ostatni test na Home Assistant **2026.11.x**. Minimum **2024.1.0** (`manifest.json`).
 
-[English](README.md) · **Blueprinty:** [docs/BLUEPRINTS.md](docs/BLUEPRINTS.md)
+[English](README.md)
 
 ## Encje
 
@@ -20,7 +20,7 @@ Wielkogabarytowe i popiół nie mają stałego harmonogramu w eksporcie („po z
 ### HACS (zalecane)
 
 1. Zainstaluj [HACS](https://hacs.xyz/docs/setup/download), jeśli go nie masz.
-2. Dodaj repozytorium jako [niestandardowe](https://hacs.xyz/docs/faq/custom_repositories/) (kategoria: **Integracja**): `https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia`
+2. Dodaj repozytorium jako [niestandardowe](https://hacs.xyz/docs/faq/custom_repositories/) (kategoria: **Integracja**).
 3. W HACS → Integracje zainstaluj **Wyrzucamto Gdynia**.
 4. Uruchom ponownie Home Assistant.
 
@@ -44,14 +44,19 @@ Kalendarz: **integracji** / **istniejący** (sync ~180 dni) / **wyłączony**.
 
 Odświeżanie: co 24 h. Po zmianie adresu lub kalendarza: **Wczytaj ponownie** (w polskim UI nie ma przycisku „Przeładuj”).
 
-## Blueprinty
+## Automatyzacje
 
-Szablony w `custom_components/wyrzucamto_gdynia/blueprints/automation/` (dziś / jutro / próg dni / podsumowanie wieczorne).
+**Ustawienia → Automatyzacje → Utwórz → Importuj blueprint** (szukaj „Wyrzucamto”). Szablony są w pakiecie integracji.
 
-## Ikona
+| Blueprint | Kiedy |
+|-----------|--------|
+| Dziś wywoz | Sensor frakcji = **0** dni |
+| Jutro wywoz | **1** dzień |
+| Próg dni | Wywóz za ≤ **N** dni |
+| Podsumowanie wieczor | **20:00** — wywozy jutro (urządzenie) |
 
-Grafiki w `brand/` i `icon.png` — zasoby [wyrzucamto.pl](https://wyrzucamto.pl/) (GCK + logotyp na `#15203c`).
+W blueprintcie wybierz akcję `notify.mobile_app_*`, aby wysłać powiadomienie na telefon.
 
 ## Licencja
 
-MIT — `LICENSE`
+[MIT](LICENSE)

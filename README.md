@@ -4,7 +4,7 @@ Home Assistant custom integration for selective waste pickup in **Gdynia** — d
 
 Last tested on Home Assistant **2026.11.x**. Minimum **2024.1.0** (see `manifest.json`).
 
-[Polski](README.pl.md) · **Blueprints:** [docs/BLUEPRINTS.md](docs/BLUEPRINTS.md)
+[Polski](README.pl.md)
 
 ## Entities
 
@@ -42,16 +42,21 @@ Copy `custom_components/wyrzucamto_gdynia` into your Home Assistant `config/cust
 
 Calendar: **built-in** / **existing** (sync ~180 days ahead) / **off**.
 
-Data refresh: every 24 h (aligned with the city export cache). After changes, reload the integration (Polish UI: **Wczytaj ponownie**).
+Data refresh: every 24 h. After changes, reload the integration (Polish UI: **Wczytaj ponownie**).
 
-## Notification blueprints
+## Automations
 
-`custom_components/wyrzucamto_gdynia/blueprints/automation/` — today, tomorrow, day threshold, evening summary.
+Import from **Settings → Automations → Create automation → Import blueprint** (search “Wyrzucamto”). Blueprints ship with the integration.
 
-## Branding
+| Blueprint | When |
+|-----------|------|
+| Today pickup | Fraction sensor = **0** days |
+| Tomorrow | **1** day |
+| Day threshold | Pickup within **N** days |
+| Evening summary | **20:00** — all fractions due tomorrow (device) |
 
-Assets in `custom_components/wyrzucamto_gdynia/brand/` (and `icon.png`) from [wyrzucamto.pl](https://wyrzucamto.pl/) (GCK mark + wordmark on `#15203c`).
+Use `notify.mobile_app_*` in the blueprint’s notification action for phone alerts.
 
 ## License
 
-MIT — see `LICENSE`.
+[MIT](LICENSE)
