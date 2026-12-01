@@ -2,6 +2,8 @@
 
 Integracja pobiera harmonogram selektywnej zbiórki z publicznego eksportu [UM Gdynia](https://waste.um.gdynia.pl/api/v1/schedule/export-csv) — te same dane, które wykorzystuje [wyrzucamto.pl/harmonogramy](https://wyrzucamto.pl/harmonogramy/).
 
+**English:** [README.en.md](README.en.md) · **Blueprinty:** [docs/BLUEPRINTS.md](docs/BLUEPRINTS.md)
+
 ## Encje
 
 | Encja | Opis |
