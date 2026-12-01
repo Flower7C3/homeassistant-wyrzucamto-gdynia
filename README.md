@@ -46,11 +46,9 @@ Data refresh: every 24 h (aligned with the city export cache). After changes, re
 
 ## Development (monorepo `t630`)
 
-From this directory:
+Copy to local HA config or use HACS from GitHub. Release:
 
 ```bash
-make deploy        # → opt/homeassistant/config/custom_components/...
-make deploy-t630   # rsync to t630
 make release       # bump manifest + commit + tag (RELEASE=patch|minor|major)
 make publish       # push main + version tag
 ```
