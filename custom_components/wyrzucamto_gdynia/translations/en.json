@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Waste collection address",
+        "description": "Official UM Gdynia export (same data as {portal}). District is optional — search by street name.",
+        "data": {
+          "district": "District (optional)",
+          "street": "Street (name prefix)"
+        }
+      },
+      "address": {
+        "title": "Number and building type",
+        "description": "Street: {street}, district: {district}",
+        "data": {
+          "row_index": "Property number",
+          "building_type": "Building type",
+          "calendar_mode": "Collection calendar",
+          "calendar_entity": "Existing calendar"
+        },
+        "data_description": {
+          "calendar_mode": "Integration calendar, copy to another entity, or disabled.",
+          "calendar_entity": "Required for existing calendar (syncs ~180 days ahead)."
+        }
+      },
+      "reconfigure": {
+        "title": "Change address or calendar",
+        "description": "Update street, number, building type, and calendar mode."
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not download the schedule from UM Gdynia.",
+      "street_not_found": "Street not found — type more characters or pick a district.",
+      "ambiguous_street": "Several streets match — narrow the name or select a district.",
+      "invalid_address": "Invalid property number for this street.",
+      "invalid_building": "No schedule for this building type.",
+      "calendar_required": "Select a calendar or change the mode.",
+      "already_configured": "This address is already configured as another entry."
+    },
+    "abort": {
+      "street_not_found": "No addresses for the selected street."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Collection calendar",
+        "description": "Quick calendar mode change. Use reconfigure for address.",
+        "data": {
+          "calendar_mode": "Collection calendar",
+          "calendar_entity": "Existing calendar"
+        }
+      }
+    }
+  },
+  "entity": {
+    "calendar": {
+      "schedule": {
+        "name": "Collection schedule"
+      }
+    }
+  }
+}

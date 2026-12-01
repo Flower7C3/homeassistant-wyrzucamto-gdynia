@@ -1,0 +1,59 @@
+blueprint:
+  name: Wyrzucamto — jutro wywóz
+  description: >
+    Powiadomienie gdy sensor frakcji pokazuje dokładnie 1 dzień do wywozu.
+  domain: automation
+  source_url: https://github.com/Flower7C3/wyrzucamto_gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_jutro_wywoz.yaml
+  author: Flower7C3
+  homeassistant:
+    min_version: 2024.1.0
+  input:
+    frakcja_sensor:
+      name: Sensor frakcji (dni do wywozu)
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              integration: wyrzucamto_gdynia
+          multiple: false
+    notify_action:
+      name: Powiadomienie mobilne (opcjonalnie)
+      default: []
+      selector:
+        action: {}
+    notification_id:
+      name: ID powiadomienia
+      default: wyrzucamto_jutro
+      selector:
+        text:
+
+mode: single
+max_exceeded: silent
+
+trigger:
+  - platform: numeric_state
+    entity_id: !input frakcja_sensor
+    above: 0.5
+    below: 1.5
+
+condition:
+  - condition: template
+    value_template: >-
+      {{ states(frakcja_sensor) not in ['unknown','unavailable','none',''] }}
+
+action:
+  - variables:
+      frakcja: "{{ state_attr(frakcja_sensor, 'fraction') | default('Odpady', true) }}"
+      next_date: "{{ state_attr(frakcja_sensor, 'next_date') | default('', true) }}"
+  - service: persistent_notification.create
+    data:
+      title: "Wyrzucamto — jutro wywóz"
+      message: >-
+        Jutro odbiór: {{ frakcja }}.
+        {% if next_date %} ({{ next_date }}){% endif %}
+      notification_id: !input notification_id
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ notify_action | length > 0 }}"
+        sequence: !input notify_action

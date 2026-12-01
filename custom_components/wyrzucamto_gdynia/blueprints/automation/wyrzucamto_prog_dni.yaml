@@ -1,0 +1,69 @@
+blueprint:
+  name: Wyrzucamto — wywóz za N dni lub mniej
+  description: >
+    Powiadomienie gdy liczba dni do wywozu frakcji spada do podanego progu (np. 2).
+    Importuj osobno dla każdej frakcji lub ustaw różne progi.
+  domain: automation
+  source_url: https://github.com/Flower7C3/wyrzucamto_gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_prog_dni.yaml
+  author: Flower7C3
+  homeassistant:
+    min_version: 2024.1.0
+  input:
+    frakcja_sensor:
+      name: Sensor frakcji
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              integration: wyrzucamto_gdynia
+          multiple: false
+    prog_dni:
+      name: Próg (dni)
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 14
+          step: 1
+          mode: box
+    notify_action:
+      name: Powiadomienie mobilne (opcjonalnie)
+      default: []
+      selector:
+        action: {}
+    notification_id:
+      name: ID powiadomienia
+      default: wyrzucamto_prog
+      selector:
+        text:
+
+mode: single
+max_exceeded: silent
+
+trigger:
+  - platform: state
+    entity_id: !input frakcja_sensor
+
+condition:
+  - condition: template
+    value_template: >-
+      {% set d = states(frakcja_sensor) %}
+      {{ d not in ['unknown','unavailable','none',''] and (d | float(99)) <= (prog_dni | float) }}
+
+action:
+  - variables:
+      dni: "{{ states(frakcja_sensor) }}"
+      frakcja: "{{ state_attr(frakcja_sensor, 'fraction') | default('Odpady', true) }}"
+      next_date: "{{ state_attr(frakcja_sensor, 'next_date') | default('', true) }}"
+  - service: persistent_notification.create
+    data:
+      title: "Wyrzucamto — zbliża się wywóz"
+      message: >-
+        Za {{ dni }} dni: {{ frakcja }} (próg {{ prog_dni }}).
+        {% if next_date %} Termin: {{ next_date }}.{% endif %}
+      notification_id: !input notification_id
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ notify_action | length > 0 }}"
+        sequence: !input notify_action

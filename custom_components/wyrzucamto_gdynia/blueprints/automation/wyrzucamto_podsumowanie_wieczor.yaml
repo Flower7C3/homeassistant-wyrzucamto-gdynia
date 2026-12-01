@@ -1,0 +1,59 @@
+blueprint:
+  name: Wyrzucamto — podsumowanie wywozów na jutro (harmonogram)
+  description: >
+    O ustalonej godzinie sprawdza wszystkie sensory Wyrzucamto na tym samym
+    urządzeniu i wysyła jedno powiadomienie z frakcjami, które mają wywóz jutro (1 dzień).
+  domain: automation
+  source_url: https://github.com/Flower7C3/wyrzucamto_gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_podsumowanie_wieczor.yaml
+  author: Flower7C3
+  homeassistant:
+    min_version: 2024.1.0
+  input:
+    device:
+      name: Urządzenie Wyrzucamto
+      selector:
+        device:
+          filter:
+            - integration: wyrzucamto_gdynia
+    notify_action:
+      name: Powiadomienie mobilne (opcjonalnie)
+      default: []
+      selector:
+        action: {}
+    notification_id:
+      name: ID powiadomienia
+      default: wyrzucamto_jutro_lista
+      selector:
+        text:
+
+mode: single
+max_exceeded: silent
+
+trigger:
+  - platform: time
+    at: "20:00:00"
+
+action:
+  - variables:
+      jutro: >-
+        {% set ns = namespace(items=[]) %}
+        {% for e in device_entities(device) if e.startswith('sensor.') %}
+          {% if states(e) | float(999) == 1 %}
+            {% set ns.items = ns.items + [state_attr(e, 'fraction') | default(e)] %}
+          {% endif %}
+        {% endfor %}
+        {{ ns.items }}
+  - condition: template
+    value_template: "{{ jutro | length > 0 }}"
+  - service: persistent_notification.create
+    data:
+      title: "Wyrzucamto — jutro wywozy"
+      message: >-
+        {% for f in jutro %}- {{ f }}
+        {% endfor %}
+      notification_id: !input notification_id
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ notify_action | length > 0 }}"
+        sequence: !input notify_action
