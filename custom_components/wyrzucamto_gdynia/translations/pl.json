@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adres odbioru odpadów",
+        "description": "Dane z oficjalnego eksportu UM Gdynia (jak {portal}). Dzielnicę możesz pominąć i wyszukać ulicę po nazwie.",
+        "data": {
+          "district": "Dzielnica (opcjonalnie)",
+          "street": "Ulica (początek nazwy)"
+        }
+      },
+      "address": {
+        "title": "Numer i zabudowa",
+        "description": "Ulica: {street}, dzielnica: {district}",
+        "data": {
+          "row_index": "Numer nieruchomości",
+          "building_type": "Typ zabudowy",
+          "calendar_mode": "Kalendarz wywozów",
+          "calendar_entity": "Istniejący kalendarz"
+        },
+        "data_description": {
+          "calendar_mode": "Własny kalendarz integracji, kopia do wybranego encji lub wyłączenie.",
+          "calendar_entity": "Wymagane przy trybie „istniejący kalendarz” (najbliższe ~180 dni)."
+        }
+      },
+      "reconfigure": {
+        "title": "Zmień adres lub kalendarz",
+        "description": "Możesz zmienić ulicę, numer, typ zabudowy i tryb kalendarza."
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się pobrać harmonogramu z UM Gdynia.",
+      "street_not_found": "Nie znaleziono ulicy — wpisz dłuższy początek nazwy lub wybierz dzielnicę.",
+      "ambiguous_street": "Kilka ulic pasuje — doprecyzuj nazwę lub wybierz dzielnicę.",
+      "invalid_address": "Nieprawidłowy numer dla tej ulicy.",
+      "invalid_building": "Brak harmonogramu dla tego typu zabudowy.",
+      "calendar_required": "Wybierz kalendarz lub zmień tryb.",
+      "already_configured": "Ten adres jest już dodany jako osobna integracja."
+    },
+    "abort": {
+      "street_not_found": "Brak adresów dla wybranej ulicy."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kalendarz wywozów",
+        "description": "Szybka zmiana trybu. Adres — rekonfiguracja integracji.",
+        "data": {
+          "calendar_mode": "Kalendarz wywozów",
+          "calendar_entity": "Istniejący kalendarz"
+        }
+      }
+    }
+  },
+  "entity": {
+    "calendar": {
+      "schedule": {
+        "name": "Harmonogram wywozu"
+      }
+    }
+  }
+}
