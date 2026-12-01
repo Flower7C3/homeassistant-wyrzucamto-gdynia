@@ -32,11 +32,11 @@ from .const import (
     CONF_ROW_INDEX,
     CONF_STREET,
     CONFIG_ENTRY_VERSION,
-    CSV_URL,
     DOMAIN,
     PORTAL_URL,
     calendar_mode_from_entry_data,
 )
+from .csv_cache import async_get_csv_index
 from .schedule_csv import CsvScheduleIndex
 
 
@@ -45,17 +45,11 @@ def _norm(text: str) -> str:
 
 
 async def _load_csv(hass) -> CsvScheduleIndex:
-    cache = hass.data.setdefault(DOMAIN, {}).get("csv_index")
-    if isinstance(cache, CsvScheduleIndex):
-        return cache
     session = async_get_clientsession(hass)
-    async with session.get(CSV_URL, timeout=120) as resp:
-        if resp.status >= 400:
-            raise ClientError(f"HTTP {resp.status}")
-        text = await resp.text()
-    index = await hass.async_add_executor_job(CsvScheduleIndex.from_text, text)
-    hass.data[DOMAIN]["csv_index"] = index
-    return index
+    try:
+        return await async_get_csv_index(hass, session)
+    except Exception as err:  # noqa: BLE001
+        raise ClientError(str(err)) from err
 
 
 def _calendar_mode_selector() -> SelectSelector:
