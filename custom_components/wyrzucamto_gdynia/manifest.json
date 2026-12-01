@@ -1,13 +1,13 @@
 {
   "domain": "wyrzucamto_gdynia",
   "name": "Wyrzucamto Gdynia",
-  "version": "1.1.0",
   "categories": ["local_services", "productivity_information.calendars_todos"],
+  "codeowners": ["@Flower7C3"],
   "config_flow": true,
   "documentation": "https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia",
-  "issue_tracker": "https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia/issues",
-  "iot_class": "cloud_polling",
   "integration_type": "service",
-  "codeowners": ["@Flower7C3"],
-  "requirements": []
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia/issues",
+  "requirements": [],
+  "version": "1.1.0"
 }
