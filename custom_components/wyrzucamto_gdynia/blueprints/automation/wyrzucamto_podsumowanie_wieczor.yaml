@@ -4,7 +4,7 @@ blueprint:
     O ustalonej godzinie sprawdza wszystkie sensory Wyrzucamto na tym samym
     urządzeniu i wysyła jedno powiadomienie z frakcjami, które mają wywóz jutro (1 dzień).
   domain: automation
-  source_url: https://github.com/Flower7C3/wyrzucamto_gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_podsumowanie_wieczor.yaml
+  source_url: https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_podsumowanie_wieczor.yaml
   author: Flower7C3
   homeassistant:
     min_version: 2024.1.0

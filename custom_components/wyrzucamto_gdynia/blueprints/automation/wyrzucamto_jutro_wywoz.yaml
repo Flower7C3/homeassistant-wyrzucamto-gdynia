@@ -3,7 +3,7 @@ blueprint:
   description: >
     Powiadomienie gdy sensor frakcji pokazuje dokładnie 1 dzień do wywozu.
   domain: automation
-  source_url: https://github.com/Flower7C3/wyrzucamto_gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_jutro_wywoz.yaml
+  source_url: https://github.com/Flower7C3/homeassistant-wyrzucamto-gdynia/blob/main/custom_components/wyrzucamto_gdynia/blueprints/automation/wyrzucamto_jutro_wywoz.yaml
   author: Flower7C3
   homeassistant:
     min_version: 2024.1.0
