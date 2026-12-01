@@ -51,6 +51,8 @@ W katalogu repozytorium:
 ```bash
 make deploy        # → opt/homeassistant/config/custom_components/wyrzucamto_gdynia/
 make deploy-t630   # rsync na t630
+make release       # bump manifest + commit + tag git (RELEASE=patch|minor|major)
+make publish       # git push main + tag
 ```
 
 ## Blueprinty
