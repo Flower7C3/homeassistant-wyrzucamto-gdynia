@@ -46,12 +46,11 @@ Odświeżanie: co 24 h. Po zmianie adresu lub kalendarza: **Wczytaj ponownie** (
 
 ## Wdrożenie / release
 
-HACS z GitHub albo ręcznie `custom_components/wyrzucamto_gdynia`. Wersja:
+HACS z GitHub albo ręcznie `custom_components/wyrzucamto_gdynia`.
 
-```bash
-make release       # bump manifest + commit + tag (RELEASE=patch|minor|major)
-make publish       # git push main + tag
-```
+**Wydanie (HACS):** GitHub → **Actions** → **Release** → uruchom workflow (`patch` / `minor` / `major`) — bump `manifest.json`, tag i GitHub Release.
+
+Lokalnie: `make release`, potem `make publish`.
 
 ## Blueprinty
 

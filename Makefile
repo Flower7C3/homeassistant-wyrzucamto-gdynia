@@ -14,7 +14,7 @@ help:
 	@echo "make bump-patch|minor|major   bump manifest.json only"
 	@echo "make release [RELEASE=patch]  bump + git commit + annotated tag (no push)"
 	@echo "make publish                  git push main + push current manifest version tag"
-	@echo "  CI on main also creates a GitHub Release when manifest version changes."
+	@echo "  Prefer: GitHub Actions → Release (bump + tag + GitHub Release for HACS)."
 
 version:
 	@echo $(VERSION)
