@@ -1,5 +1,5 @@
 DOMAIN := wyrzucamto_gdynia
-NAME := "Wyrzucamto Gdynia"
+NAME := Wyrzucamto Gdynia
 SRC := custom_components/$(DOMAIN)/
 MANIFEST := $(SRC)manifest.json
 BUMP := scripts/bump_manifest.py
