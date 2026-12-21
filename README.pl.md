@@ -32,6 +32,8 @@ Skopiuj `custom_components/wyrzucamto_gdynia` do `config/custom_components/` i z
 
 ## Konfiguracja
 
+[![Otwórz kreator dodawania integracji na swojej instancji HA.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=wyrzucamto_gdynia)
+
 **Ustawienia → Urządzenia i usługi → Wyrzucamto Gdynia**
 
 1. Opcjonalnie wybierz dzielnicę.
